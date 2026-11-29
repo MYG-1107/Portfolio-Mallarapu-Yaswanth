@@ -218,7 +218,7 @@ class StaticIntegrityTests(unittest.TestCase):
             path for path in ROOT.glob("*/index.html")
             if path.parent != ROOT and path.name == "index.html"
         )
-        self.assertGreaterEqual(len(detail_pages), 21, "Expected project and category detail pages.")
+        self.assertGreaterEqual(len(detail_pages), 17, "Expected project and category detail pages.")
 
         expected_routes = {f"/{path.parent.name}/" for path in detail_pages}
         for page_path in detail_pages:
@@ -265,7 +265,6 @@ class StaticIntegrityTests(unittest.TestCase):
             'href="/certificates/"',
             'href="/bachelor-finance-manager/"',
             'href="/personal-finance-intelligence/"',
-            'href="/medical-evidence-dataset-pipeline/"',
             'href="/head-exercise-application/"',
             'href="/learn-norwegian/"',
             'href="/grapecrux/"',
@@ -277,19 +276,15 @@ class StaticIntegrityTests(unittest.TestCase):
         projects = (ROOT / "projects" / "index.html").read_text(encoding="utf-8")
         repositories = {
             "Bachelor-Finance-Manager",
-            "Define-By-Example",
             "Dr.-Mujahid-Tabassum",
             "Dr.-Saju-Mohanan",
             "GrapeCrux",
             "Head-Exercise-Application",
-            "Home",
             "Learn-Norwegian",
             "Personal-Finance-Intelligence",
             "Prof.-Dr.-Prakash-Divakaran",
             "Puppireddy-Vishwateja",
             "SUNKING-GROUP",
-            "Tiruvanamalai",
-            "useDAM-MallarapuYaswanth",
             "Vidya-Tilak-College-of-Management-Foundation",
         }
         for repository in repositories:
@@ -344,6 +339,31 @@ class StaticIntegrityTests(unittest.TestCase):
                 f"Stale project page remains: {route}",
             )
 
+    def test_removed_projects_are_not_published(self) -> None:
+        removed_routes = (
+            "/medical-evidence-dataset-pipeline/",
+            "/define-by-example/",
+            "/dream-home-3d-visualizer/",
+            "/tiruvannamalai-pilgrim-guide/",
+        )
+        for route in removed_routes:
+            self.assertFalse(
+                (ROOT / route.strip("/")).exists(),
+                f"Removed project route should not remain published: {route}",
+            )
+
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        projects = (ROOT / "projects" / "index.html").read_text(encoding="utf-8")
+        removed_names = (
+            "Medical Claim &amp; Evidence Dataset Pipeline",
+            "Define By Example",
+            "My Dream Home",
+            "Tiruvannamalai",
+        )
+        for name in removed_names:
+            self.assertNotIn(name, home)
+            self.assertNotIn(name, projects)
+
     def test_sitemap_robots_and_repository_hygiene(self) -> None:
         import xml.etree.ElementTree as ET
 
@@ -356,7 +376,7 @@ class StaticIntegrityTests(unittest.TestCase):
         ]
         self.assertIn("https://mallarapuyaswanth.me/", locations)
         self.assertEqual(len(locations), len(set(locations)), "Sitemap URLs must be unique.")
-        self.assertGreater(len(locations), 20, "Sitemap should include the new detail routes.")
+        self.assertGreater(len(locations), 17, "Sitemap should include the detail routes.")
 
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://mallarapuyaswanth.me/sitemap.xml", robots)
