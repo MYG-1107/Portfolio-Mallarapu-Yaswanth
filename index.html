@@ -443,6 +443,59 @@
             box-shadow: var(--shadow-sm);
         }
 
+        /* Measured engineering outcomes */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .impact-card {
+            min-width: 0;
+            padding: 18px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+        }
+
+        .impact-card strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--color-nordic-blue);
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .impact-card h4 {
+            margin-bottom: 6px;
+            color: var(--color-text-main);
+            font-size: .86rem;
+            font-weight: 750;
+        }
+
+        .impact-card p {
+            color: var(--color-text-muted);
+            font-size: .78rem;
+            line-height: 1.5;
+        }
+
+        .impact-note {
+            margin-top: 10px;
+            color: var(--color-text-muted);
+            font-size: .76rem;
+        }
+
+        @media (max-width: 760px) {
+            .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 440px) {
+            .impact-grid { grid-template-columns: 1fr; }
+        }
+
         /* Buttons */
         .btn {
             display: inline-flex;
@@ -1127,17 +1180,48 @@
                 </div>
                 <h2 id="hero-heading" itemprop="name">Mallarapu Yaswanth</h2>
                 <p itemprop="description">
-                    Machine Learning & AI Engineer specializing in FastAPI microservices, LLM orchestration (LangChain, LlamaIndex), agentic workflows, feature engineering, and containerized API architectures. Experienced in building deterministic AI advisory algorithms, RESTful web services, and full-stack enterprise platforms. A resourceful problem solver with a proven ability to analyze complex challenges and implement efficient, data-driven solutions.
+                    Machine Learning & AI Engineer building deterministic advisory systems, explainable decision-support services and full-stack applications. Experienced with Python, FastAPI, time-series feature pipelines, LLM orchestration, REST APIs and ASP.NET Core / PHP-backed platforms, from architecture through containerized deployment and production operations.
                 </p>
                 <div class="hero-cta-group">
                     <a href="#projects" class="btn btn-primary">View Projects →</a>
-                    <a href="#resume" class="btn btn-secondary">Download CV ⤓</a>
+                    <a href="Mallarapu Yaswanth Resume 21September26.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View CV ↗</a>
                     <a href="mailto:mallarapuyaswanth05@gmail.com" class="btn btn-secondary">Email Directly</a>
                 </div>
             </div>
             <div class="hero-photo-wrap">
                 <img src="1699555731008.jpg" alt="Mallarapu Yaswanth profile portrait" class="hero-photo" itemprop="image">
             </div>
+        </section>
+
+        <!-- Engineering impact highlights -->
+        <section id="impact" class="section-box" aria-labelledby="heading-impact">
+            <header class="section-header-bar">
+                <h3 id="heading-impact">Measured Engineering Outcomes</h3>
+                <span class="section-counter">Selected results</span>
+            </header>
+            <div class="impact-grid">
+                <article class="impact-card">
+                    <strong>35%</strong>
+                    <h4>Lower inference latency</h4>
+                    <p>Recorded for Dockerised Mealgrid advisory APIs integrated with Django.</p>
+                </article>
+                <article class="impact-card">
+                    <strong>2.5×</strong>
+                    <h4>Faster testing iteration</h4>
+                    <p>Reported after establishing container-focused CI/CD workflows at Mealgrid.</p>
+                </article>
+                <article class="impact-card">
+                    <strong>25%</strong>
+                    <h4>Faster query response</h4>
+                    <p>Improvement recorded for the EJITE journal-management platform.</p>
+                </article>
+                <article class="impact-card">
+                    <strong>50K+</strong>
+                    <h4>Database records</h4>
+                    <p>Records covered by database administration and security work at SITER Academy.</p>
+                </article>
+            </div>
+            <p class="impact-note">Figures are reported in the current résumé and refer to the work contexts named above.</p>
         </section>
 
         <!-- 1. Experience -->
@@ -1212,7 +1296,7 @@
         <section id="projects" class="section-box" aria-labelledby="heading-projects">
             <header class="section-header-bar">
                 <h3 id="heading-projects">2. Projects & Portfolio</h3>
-                <a class="btn btn-secondary btn-sm" href="/projects/">Explore all project pages →</a>
+                <a class="btn btn-secondary btn-sm" href="/projects/">Explore all 11 projects →</a>
             </header>
             <div class="projects-layout">
                 <!-- Project 1: Bachelor's Finance Manager -->
@@ -1633,20 +1717,20 @@
                 <div class="resume-panel-info">
                     <h4>Mallarapu Yaswanth — Full Engineering Ledger</h4>
                     <p>
-                        Download the comprehensive curriculum vitae covering production engineering at Mealgrid, full-stack architectures at SITER Academy, verified academic degrees, AI research publications, and accreditations.
+                        View the two-page curriculum vitae covering ML advisory engineering at Mealgrid, full-stack platform delivery at SITER Academy, selected software projects, academic qualifications, certifications and professional recognition.
                     </p>
                     <div class="resume-meta-tags">
-                        <span class="resume-meta-tag">Format: PDF</span>
-                        <span class="resume-meta-tag">Verified ATS-Compliant</span>
-                        <span class="resume-meta-tag">Updated: September 2026</span>
+                        <span class="resume-meta-tag">PDF · 2 pages</span>
+                        <span class="resume-meta-tag">CV dated: 21 September 2026</span>
+                        <span class="resume-meta-tag">Portfolio reviewed: December 2026</span>
                     </div>
                 </div>
                 <div class="resume-panel-actions">
-                    <a href="Mallarapu Yaswanth Resume 21September26.pdf" download="Mallarapu_Yaswanth_Resume.pdf" class="btn btn-primary" id="download-cv-btn">
-                        Download PDF ⤓
+                    <a href="Mallarapu Yaswanth Resume 21September26.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="view-cv-btn" aria-label="View curriculum vitae in a new browser tab">
+                        View CV PDF ↗
                     </a>
-                    <a href="Mallarapu Yaswanth Resume 21September26.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                        View in Browser ↗
+                    <a href="Mallarapu Yaswanth Resume 21September26.pdf" download="Mallarapu_Yaswanth_Resume.pdf" class="btn btn-secondary" id="download-cv-btn">
+                        Download PDF ⤓
                     </a>
                 </div>
             </div>
