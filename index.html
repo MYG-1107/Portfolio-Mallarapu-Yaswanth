@@ -496,6 +496,73 @@
             .impact-grid { grid-template-columns: 1fr; }
         }
 
+        /* Expertise navigation cards */
+        .expertise-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .expertise-preview-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 18px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+
+        .expertise-preview-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--color-border-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .expertise-preview-card .eyebrow {
+            margin-bottom: 8px;
+            color: var(--color-nordic-blue);
+            font-size: .72rem;
+            font-weight: 750;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .expertise-preview-card h4 {
+            margin-bottom: 8px;
+            color: var(--color-text-main);
+            font-family: var(--font-heading);
+            font-size: .98rem;
+            line-height: 1.35;
+        }
+
+        .expertise-preview-card p {
+            margin-bottom: 14px;
+            color: var(--color-text-muted);
+            font-size: .82rem;
+            line-height: 1.55;
+        }
+
+        .expertise-preview-card a {
+            margin-top: auto;
+            color: var(--color-nordic-blue);
+            font-size: .82rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .expertise-preview-card a:hover { text-decoration: underline; }
+
+        @media (max-width: 960px) {
+            .expertise-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 520px) {
+            .expertise-preview-grid { grid-template-columns: 1fr; }
+        }
+
         /* Buttons */
         .btn {
             display: inline-flex;
@@ -1150,11 +1217,13 @@
                 <ul class="nav-menu">
                     <li><a href="/experience/">Experience</a></li>
                     <li><a href="/projects/">Projects</a></li>
+                    <li><a href="/expertise/">Expertise</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="/honors-awards/">Honors & Awards</a></li>
                     <li><a href="/education/">Education</a></li>
                     <li><a href="/certificates/">Certificates</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a href="/work-with-me/">Work with me</a></li>
                     
                     <!-- Open the CV in a new browser tab instead of forcing a download -->
                     <li>
@@ -1186,6 +1255,7 @@
                     <a href="#projects" class="btn btn-primary">View Projects →</a>
                     <a href="Mallarapu Yaswanth Resume 21September26.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View CV ↗</a>
                     <a href="mailto:mallarapuyaswanth05@gmail.com" class="btn btn-secondary">Email Directly</a>
+                    <a href="/work-with-me/" class="btn btn-secondary">Work with me →</a>
                 </div>
             </div>
             <div class="hero-photo-wrap">
@@ -1358,6 +1428,40 @@
                         <a href="/grapecrux/" class="btn btn-secondary btn-sm">Case study →</a>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Engineering focus areas -->
+        <section id="expertise" class="section-box" aria-labelledby="heading-expertise">
+            <header class="section-header-bar">
+                <h3 id="heading-expertise">Engineering Focus Areas</h3>
+                <a class="btn btn-secondary btn-sm" href="/expertise/">Explore all areas →</a>
+            </header>
+            <div class="expertise-preview-grid">
+                <article class="expertise-preview-card">
+                    <p class="eyebrow">01 · Applied intelligence</p>
+                    <h4>Machine Learning &amp; AI</h4>
+                    <p>Time-series features, explainable advisory signals and AI-enabled applications.</p>
+                    <a href="/machine-learning-ai/">Explore focus area →</a>
+                </article>
+                <article class="expertise-preview-card">
+                    <p class="eyebrow">02 · Service architecture</p>
+                    <h4>Backend &amp; API Engineering</h4>
+                    <p>FastAPI, ASP.NET Core, REST services, data integration and API documentation.</p>
+                    <a href="/backend-api-engineering/">Explore focus area →</a>
+                </article>
+                <article class="expertise-preview-card">
+                    <p class="eyebrow">03 · Product delivery</p>
+                    <h4>Full-Stack Development</h4>
+                    <p>Responsive interfaces connected to application services and database workflows.</p>
+                    <a href="/full-stack-development/">Explore focus area →</a>
+                </article>
+                <article class="expertise-preview-card">
+                    <p class="eyebrow">04 · Reliable delivery</p>
+                    <h4>Cloud &amp; DevOps</h4>
+                    <p>Containerised services, CI/CD workflows and production platform operations.</p>
+                    <a href="/cloud-devops/">Explore focus area →</a>
+                </article>
             </div>
         </section>
 
