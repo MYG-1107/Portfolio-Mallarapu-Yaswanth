@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Network Firewall — Enterprise Security Prototype | Mallarapu Yaswanth</title>
+  <meta name="description" content="A development prototype for AI-aware enterprise security monitoring, explainable network-flow detections and dry-run firewall policy proposals.">
+  <meta name="author" content="Mallarapu Yaswanth">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://mallarapuyaswanth.me/ai-network-firewall/">
+  <link rel="icon" type="image/jpeg" href="/profile.jpg">
+  <meta name="theme-color" content="#0056b3">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mallarapuyaswanth.me/ai-network-firewall/">
+  <meta property="og:title" content="AI Network Firewall — Enterprise Security Prototype | Mallarapu Yaswanth">
+  <meta property="og:description" content="A development prototype for AI-aware enterprise security monitoring, explainable network-flow detections and dry-run firewall policy proposals.">
+  <meta property="og:image" content="https://mallarapuyaswanth.me/profile.jpg">
+  <meta property="og:image:alt" content="Mallarapu Yaswanth profile image">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Network Firewall — Enterprise Security Prototype | Mallarapu Yaswanth">
+  <meta name="twitter:description" content="A development prototype for AI-aware enterprise security monitoring, explainable network-flow detections and dry-run firewall policy proposals.">
+  <meta name="twitter:image" content="https://mallarapuyaswanth.me/profile.jpg">
+  <link rel="stylesheet" href="/assets/css/detail-pages.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Network Firewall — Enterprise Security Prototype","description":"A development prototype for AI-aware enterprise security monitoring, explainable network-flow detections and dry-run firewall policy proposals.","url":"https://mallarapuyaswanth.me/ai-network-firewall/","isPartOf":{"@type":"WebSite","name":"Mallarapu Yaswanth Portfolio","url":"https://mallarapuyaswanth.me/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="/" aria-label="Mallarapu Yaswanth home">
+    <img src="/profile.jpg" alt="" width="40" height="40" decoding="async">
+    <span class="brand-copy"><strong>MALLARAPU YASWANTH</strong><span>Machine Learning &amp; AI Engineer</span></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">Menu ☰</button>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/experience/">Experience</a><a href="/honors-awards/">Awards</a><a href="/education/">Education</a><a href="/certificates/">Certificates</a><a href="/expertise/">Expertise</a><a href="/work-with-me/">Work with me</a>
+  </nav>
+</div></header>
+<main class="page-shell" id="main-content">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects/">Projects</a><span>/</span><span aria-current="page">AI Network Firewall — Enterprise Security Prototype</span></nav>
+  <section class="page-hero">
+    <p class="eyebrow">Cybersecurity & applied machine learning · Project case study</p>
+    <h1>AI Network Firewall — Enterprise Security Prototype</h1>
+    <p class="lead">A development prototype for AI-aware enterprise security monitoring, explainable network-flow detections and dry-run firewall policy proposals.</p>
+    <ul class="quick-facts"><li>Development prototype</li><li>Explainable detections</li><li>Dry-run response proposals</li></ul>
+    <div class="action-row"><a class="button" href="https://github.com/MYG-1107/Al-Network-Firewalls-for-Enterprise-Security-Architecture" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a><a class="button" href="/projects/">All projects</a></div>
+  </section>
+  <div class="content-grid">
+    <article class="content-card">
+      <h2>Project overview</h2><p>AI Network Firewall is a modular security-monitoring prototype for AI workloads, agent activity and network-flow metadata. It combines signed sensor submissions, context-aware policy checks, explainable detections and an operator dashboard.</p>
+      <h2>The problem it addresses</h2><p>Security teams need to connect activity to workload and identity context, investigate suspicious network behaviour and maintain an auditable path from an alert to a proposed response.</p>
+      <h2>Engineering approach</h2><p>The Python service accepts authenticated sensor events and normalised flow records, including supported Zeek and Suricata JSONL exports. It combines transparent detection rules with an Isolation Forest anomaly baseline and stores alert, incident and policy history in tenant-isolated SQLite data stores.</p>
+      <h2>Key capabilities</h2><ul><li>HMAC-authenticated sensor events with timestamp validation and replay protection.</li><li>Network-flow ingestion for Zeek, Suricata and normalised JSONL records.</li><li>Explainable alerts for suspicious ports, possible scans and unusually large outbound transfers.</li><li>Isolation Forest anomaly scoring against recent source history.</li><li>Role-based operator access, incident notes, audit history, backup verification and recovery workflows.</li><li>Dry-run-only firewall action proposals with no automatic production blocking.</li></ul>
+      <h2>Scope and limitations</h2><p>This is a development prototype. It does not capture packets directly, decrypt TLS, modify host firewalls or block production traffic. Firewall actions are proposals only; the project should not be presented as a deployed enterprise firewall.</p>
+    </article>
+    <aside class="sidebar">
+      <section class="sidebar-card"><h2>Technology</h2><div class="tag-list"><span class="tag">Python 3.11+</span><span class="tag">FastAPI / Uvicorn</span><span class="tag">Isolation Forest</span><span class="tag">SQLite</span><span class="tag">Zeek & Suricata JSONL</span><span class="tag">Docker Compose</span><span class="tag">Pytest</span></div></section>
+      <section class="sidebar-card"><h2>Project links</h2><ul class="sidebar-list"><li><a href="https://github.com/MYG-1107/Al-Network-Firewalls-for-Enterprise-Security-Architecture" target="_blank" rel="noopener noreferrer">GitHub source</a></li></ul></section>
+      <section class="sidebar-card"><h2>Explore more</h2><div class="related-links">
+        <a href="/projects/">All projects</a><a href="/expertise/">Engineering expertise</a><a href="/work-with-me/">Work with me</a>
+      </div></section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><p>© <span id="footer-year">2026</span> Mallarapu Yaswanth.</p>
+  <div class="footer-links"><a href="/">Portfolio home</a><a href="/projects/">Projects</a><a href="mailto:mallarapuyaswanth05@gmail.com">Contact</a><a href="https://github.com/MYG-1107" target="_blank" rel="noopener noreferrer">GitHub profile</a></div>
+</footer>
+<script src="/assets/js/detail-pages.js" defer></script>
+</body></html>
