@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Gateway — Multi-Provider AI API | Mallarapu Yaswanth</title>
+  <meta name="description" content="A FastAPI gateway that normalises OpenAI, Anthropic Claude and Ollama access with team authentication, quotas, budgets, routing and observability.">
+  <meta name="author" content="Mallarapu Yaswanth">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://mallarapuyaswanth.me/llm-gateway/">
+  <link rel="icon" type="image/jpeg" href="/profile.jpg">
+  <meta name="theme-color" content="#0056b3">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mallarapuyaswanth.me/llm-gateway/">
+  <meta property="og:title" content="LLM Gateway — Multi-Provider AI API | Mallarapu Yaswanth">
+  <meta property="og:description" content="A FastAPI gateway that normalises OpenAI, Anthropic Claude and Ollama access with team authentication, quotas, budgets, routing and observability.">
+  <meta property="og:image" content="https://mallarapuyaswanth.me/profile.jpg">
+  <meta property="og:image:alt" content="Mallarapu Yaswanth profile image">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM Gateway — Multi-Provider AI API | Mallarapu Yaswanth">
+  <meta name="twitter:description" content="A FastAPI gateway that normalises OpenAI, Anthropic Claude and Ollama access with team authentication, quotas, budgets, routing and observability.">
+  <meta name="twitter:image" content="https://mallarapuyaswanth.me/profile.jpg">
+  <link rel="stylesheet" href="/assets/css/detail-pages.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LLM Gateway — Multi-Provider AI API","description":"A FastAPI gateway that normalises OpenAI, Anthropic Claude and Ollama access with team authentication, quotas, budgets, routing and observability.","url":"https://mallarapuyaswanth.me/llm-gateway/","isPartOf":{"@type":"WebSite","name":"Mallarapu Yaswanth Portfolio","url":"https://mallarapuyaswanth.me/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="/" aria-label="Mallarapu Yaswanth home">
+    <img src="/profile.jpg" alt="" width="40" height="40" decoding="async">
+    <span class="brand-copy"><strong>MALLARAPU YASWANTH</strong><span>Machine Learning &amp; AI Engineer</span></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">Menu ☰</button>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/experience/">Experience</a><a href="/honors-awards/">Awards</a><a href="/education/">Education</a><a href="/certificates/">Certificates</a><a href="/expertise/">Expertise</a><a href="/work-with-me/">Work with me</a>
+  </nav>
+</div></header>
+<main class="page-shell" id="main-content">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects/">Projects</a><span>/</span><span aria-current="page">LLM Gateway — Multi-Provider AI API</span></nav>
+  <section class="page-hero">
+    <p class="eyebrow">AI infrastructure & backend engineering · Project case study</p>
+    <h1>LLM Gateway — Multi-Provider AI API</h1>
+    <p class="lead">A FastAPI gateway that normalises OpenAI, Anthropic Claude and Ollama access with team authentication, quotas, budgets, routing and observability.</p>
+    <ul class="quick-facts"><li>Multi-provider LLM API</li><li>Release-candidate preparation</li><li>Team usage and cost controls</li></ul>
+    <div class="action-row"><a class="button" href="https://github.com/MYG-1107/llm-gateway" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a><a class="button" href="/projects/">All projects</a></div>
+  </section>
+  <div class="content-grid">
+    <article class="content-card">
+      <h2>Project overview</h2><p>LLM Gateway provides a single chat-completions interface across OpenAI, Anthropic Claude and local Ollama models. It is designed to give teams a consistent integration surface while applying shared authentication, usage accounting and operational controls.</p>
+      <h2>The problem it addresses</h2><p>Applications that integrate several language-model providers often need to reimplement provider adapters, quota enforcement, spend tracking, failover and operational visibility. A gateway centralises these concerns behind one API.</p>
+      <h2>Engineering approach</h2><p>The service is built with FastAPI and provider adapters, with PostgreSQL for persistent team and usage records and Redis for distributed quotas, response caching and circuit-breaker coordination. Docker Compose brings up the gateway and its monitoring stack. The repository also includes a typed Python SDK and TypeScript integration examples.</p>
+      <h2>Key capabilities</h2><ul><li>Normalised chat completions, server-sent event streaming, structured JSON output and provider-neutral tool calling.</li><li>Team and API-key authentication, scoped permissions, key rotation and audit history.</li><li>Distributed request/token quotas, daily and monthly budget reservations, cost reconciliation and usage history.</li><li>Provider fallback, bounded retries, circuit breakers and configurable priority, cost or latency routing.</li><li>OpenTelemetry traces, authenticated Prometheus metrics, Grafana dashboards and dataset-based evaluation.</li></ul>
+      <h2>Scope and limitations</h2><p>The repository describes the project as preparing for a v1.0.0 release candidate. The release tag and production rollout have not been created. Provider credentials and current model pricing must be configured by the operator; no hosted public demo is claimed.</p>
+    </article>
+    <aside class="sidebar">
+      <section class="sidebar-card"><h2>Technology</h2><div class="tag-list"><span class="tag">Python 3.11+</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker Compose</span><span class="tag">OpenTelemetry</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div></section>
+      <section class="sidebar-card"><h2>Project links</h2><ul class="sidebar-list"><li><a href="https://github.com/MYG-1107/llm-gateway" target="_blank" rel="noopener noreferrer">GitHub source</a></li></ul></section>
+      <section class="sidebar-card"><h2>Explore more</h2><div class="related-links">
+        <a href="/projects/">All projects</a><a href="/expertise/">Engineering expertise</a><a href="/work-with-me/">Work with me</a>
+      </div></section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><p>© <span id="footer-year">2026</span> Mallarapu Yaswanth.</p>
+  <div class="footer-links"><a href="/">Portfolio home</a><a href="/projects/">Projects</a><a href="mailto:mallarapuyaswanth05@gmail.com">Contact</a><a href="https://github.com/MYG-1107" target="_blank" rel="noopener noreferrer">GitHub profile</a></div>
+</footer>
+<script src="/assets/js/detail-pages.js" defer></script>
+</body></html>
