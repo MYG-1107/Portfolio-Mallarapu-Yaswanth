@@ -1297,6 +1297,342 @@
             }
         }
 
+    
+
+        /* Refined portfolio header: clear brand row + uncluttered section navigation */
+        header.site-header {
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid var(--color-border);
+            box-shadow: 0 3px 14px rgba(15, 40, 65, 0.055);
+            backdrop-filter: saturate(160%) blur(12px);
+        }
+
+        .nav-container {
+            width: min(100% - 48px, 1580px);
+            max-width: 1580px;
+            min-height: 0;
+            margin: 0 auto;
+            padding: 0 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .nav-top-row {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand-profile {
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--color-text-main);
+        }
+
+        .brand-avatar {
+            display: block;
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            object-fit: cover;
+            object-position: center;
+            border: 2px solid #E4EAF1;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(15, 40, 65, 0.10);
+        }
+
+        .brand-text {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            white-space: nowrap;
+        }
+
+        .brand-name {
+            color: var(--color-text-main);
+            font-family: var(--font-heading);
+            font-size: 1.08rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .brand-role {
+            color: var(--color-text-muted);
+            font-size: 0.78rem;
+            font-weight: 550;
+            line-height: 1.3;
+        }
+
+        .header-actions {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-download-cta {
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border: 1px solid var(--color-nordic-blue);
+            border-radius: 8px;
+            background: var(--color-nordic-blue);
+            color: #FFFFFF;
+            font-size: 0.86rem;
+            font-weight: 700;
+            line-height: 1;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+        }
+
+        .nav-download-cta:hover {
+            background: var(--color-nordic-hover);
+            border-color: var(--color-nordic-hover);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 86, 179, 0.18);
+        }
+
+        .nav-cv-short {
+            display: none;
+        }
+
+        .nav-container > nav {
+            width: 100%;
+            min-width: 0;
+            display: block;
+            border-top: 1px solid #EEF1F5;
+        }
+
+        .nav-menu {
+            width: 100%;
+            min-height: 46px;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            margin: 0;
+            padding: 5px 0 6px;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            min-width: 0;
+            flex: 0 0 auto;
+        }
+
+        .nav-menu a {
+            display: inline-flex;
+            min-height: 34px;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 9px;
+            border-radius: 7px;
+            color: #344054;
+            font-size: 0.81rem;
+            font-weight: 650;
+            line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color .16s ease, color .16s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--color-nordic-blue);
+            background: var(--color-nordic-light);
+        }
+
+        .mobile-hamburger {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 8px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--color-text-main);
+            font: 650 0.84rem/1 var(--font-sans);
+            cursor: pointer;
+        }
+
+        .mobile-hamburger:hover {
+            border-color: var(--color-border-hover);
+            background: var(--color-surface-subtle);
+        }
+
+        .menu-icon {
+            color: var(--color-nordic-blue);
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        @media (max-width: 1180px) {
+            .nav-container {
+                width: calc(100% - 32px);
+                padding: 0 4px;
+            }
+
+            .nav-top-row {
+                min-height: 68px;
+            }
+
+            .nav-container > nav {
+                border-top: 0;
+            }
+
+            .mobile-hamburger {
+                display: inline-flex;
+            }
+
+            .nav-menu {
+                display: none;
+                position: fixed;
+                top: 68px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                max-height: calc(100vh - 68px);
+                max-height: calc(100dvh - 68px);
+                overflow-y: auto;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 3px;
+                padding: 14px max(20px, calc((100vw - 720px) / 2)) 22px;
+                border-top: 1px solid var(--color-border);
+                border-bottom: 1px solid var(--color-border);
+                background: #FFFFFF;
+                box-shadow: 0 12px 24px rgba(15, 40, 65, 0.12);
+                z-index: 1001;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li,
+            .nav-menu a {
+                width: 100%;
+            }
+
+            .nav-menu a {
+                min-height: 44px;
+                justify-content: flex-start;
+                padding: 10px 13px;
+                border-radius: 7px;
+                font-size: 0.93rem;
+                white-space: normal;
+            }
+
+            .nav-menu a:hover,
+            .nav-menu a.active {
+                background: var(--color-nordic-light);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .nav-container {
+                width: calc(100% - 24px);
+                padding: 0;
+            }
+
+            .nav-top-row {
+                min-height: 64px;
+                gap: 8px;
+            }
+
+            .brand-profile {
+                gap: 8px;
+            }
+
+            .brand-avatar {
+                width: 38px;
+                height: 38px;
+                flex-basis: 38px;
+            }
+
+            .brand-name {
+                font-size: 0.88rem;
+                letter-spacing: -0.035em;
+            }
+
+            .brand-role {
+                font-size: 0.68rem;
+            }
+
+            .header-actions {
+                gap: 6px;
+            }
+
+            .nav-download-cta {
+                min-height: 36px;
+                padding: 8px 10px;
+                gap: 4px;
+                font-size: 0.77rem;
+            }
+
+            .mobile-hamburger {
+                min-height: 36px;
+                gap: 6px;
+                padding: 7px 9px;
+                font-size: 0.78rem;
+            }
+
+            .nav-menu {
+                top: 64px;
+                max-height: calc(100vh - 64px);
+                max-height: calc(100dvh - 64px);
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .brand-role {
+                display: none;
+            }
+
+            .brand-name {
+                font-size: 0.82rem;
+            }
+
+            .nav-cv-label {
+                display: none;
+            }
+
+            .nav-cv-short {
+                display: inline;
+            }
+
+            .nav-download-cta {
+                min-width: 46px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-download-cta,
+            .nav-menu a {
+                transition: none;
+            }
+        }
+
     </style>
 </head>
 
@@ -1309,17 +1645,29 @@
     <!-- Main Navigation Header -->
     <header class="site-header" role="banner">
         <div class="nav-container">
-            <a href="#hero" class="brand-profile" aria-label="Mallarapu Yaswanth Home">
-                <img src="profile.png" alt="Mallarapu Yaswanth — portfolio title logo" class="brand-avatar" width="40" height="40" decoding="async">
-                <div class="brand-text">
-                    <h1>MALLARAPU YASWANTH</h1>
-                    <span>Machine Learning & AI Engineer</span>
+            <div class="nav-top-row">
+                <a href="#hero" class="brand-profile" aria-label="Mallarapu Yaswanth home">
+                    <img src="profile.png" alt="Mallarapu Yaswanth profile" class="brand-avatar" width="44" height="44" decoding="async">
+                    <span class="brand-text">
+                        <span class="brand-name">Mallarapu Yaswanth</span>
+                        <span class="brand-role">Machine Learning &amp; AI Engineer</span>
+                    </span>
+                </a>
+
+                <div class="header-actions">
+                    <a href="Mallarapu_Yaswanth_Professional_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-download-cta" aria-label="View current curriculum vitae in a new tab">
+                        <span class="nav-cv-label">View CV</span>
+                        <span class="nav-cv-short" aria-hidden="true">CV</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button class="mobile-hamburger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+                        <span>Menu</span>
+                        <span class="menu-icon" aria-hidden="true">☰</span>
+                    </button>
                 </div>
-            </a>
-            <button class="mobile-hamburger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
-                Menu ☰
-            </button>
-            <nav id="nav-menu" role="navigation" aria-label="Primary Navigation">
+            </div>
+
+            <nav id="nav-menu" aria-label="Primary navigation">
                 <ul class="nav-menu">
                     <li><a href="/about/">About</a></li>
                     <li><a href="/experience/">Experience</a></li>
@@ -1328,18 +1676,11 @@
                     <li><a href="/aegis-journal-platform/">AEGIS Journal</a></li>
                     <li><a href="/expertise/">Expertise</a></li>
                     <li><a href="#skills">Skills</a></li>
-                    <li><a href="/honors-awards/">Honors & Awards</a></li>
+                    <li><a href="/honors-awards/">Honors &amp; Awards</a></li>
                     <li><a href="/education/">Education</a></li>
                     <li><a href="/certificates/">Certificates</a></li>
                     <li><a href="/contact/">Contact</a></li>
                     <li><a href="/work-with-me/">Work with me</a></li>
-                    
-                    <!-- Open the CV in a new browser tab instead of forcing a download -->
-                    <li>
-                        <a href="Mallarapu_Yaswanth_Professional_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-download-cta" aria-label="View CV in a new tab">
-                            View CV ↗
-                        </a>
-                    </li>
                 </ul>
             </nav>
         </div>
