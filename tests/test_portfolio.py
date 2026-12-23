@@ -258,6 +258,10 @@ class StaticIntegrityTests(unittest.TestCase):
 
     def test_homepage_links_to_detail_hubs_and_project_cases(self) -> None:
         required_links = [
+            'href="/about/"',
+            'href="/contact/"',
+            'href="/aegis-journal-platform/"',
+            'href="/client-engagements/"',
             'href="/projects/"',
             'href="/experience/"',
             'href="/honors-awards/"',
@@ -383,6 +387,8 @@ class StaticIntegrityTests(unittest.TestCase):
             for node in sitemap.findall("sm:url/sm:loc", namespace)
         ]
         self.assertIn("https://mallarapuyaswanth.me/", locations)
+        self.assertIn("https://mallarapuyaswanth.me/about/", locations)
+        self.assertIn("https://mallarapuyaswanth.me/contact/", locations)
         self.assertEqual(len(locations), len(set(locations)), "Sitemap URLs must be unique.")
         self.assertGreater(len(locations), 17, "Sitemap should include the detail routes.")
 
