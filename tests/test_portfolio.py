@@ -227,6 +227,22 @@ class StaticIntegrityTests(unittest.TestCase):
             self.assertRegex(source, r'<h1\b[^>]*>[^<]{3,}</h1>', page_path.as_posix())
             self.assertRegex(
                 source,
+                r'<meta name="description" content="[^"]{50,}"',
+                f"Missing or short search description: {page_path.as_posix()}",
+            )
+            self.assertRegex(
+                source.lower(),
+                r'<meta name="robots" content="index',
+                f"Page must remain indexable: {page_path.as_posix()}",
+            )
+            self.assertNotRegex(
+                source.lower(),
+                r'<meta[^>]+content="[^"]*noindex',
+                f"Unexpected noindex directive: {page_path.as_posix()}",
+            )
+            self.assertIn("application/ld+json", source, page_path.as_posix())
+            self.assertRegex(
+                source,
                 rf'<link rel="canonical" href="https://mallarapuyaswanth\.me/{page_path.parent.name}/">',
                 page_path.as_posix(),
             )
