@@ -275,16 +275,25 @@ class StaticIntegrityTests(unittest.TestCase):
     def test_project_directory_lists_all_current_public_project_repositories(self) -> None:
         projects = (ROOT / "projects" / "index.html").read_text(encoding="utf-8")
         repositories = {
+            "Adaptive-and-Explainable-General-Intelligence-Systems",
+            "Al-Network-Firewalls-for-Enterprise-Security-Architecture",
+            "Auth-Auth",
             "Bachelor-Finance-Manager",
+            "Define-By-Example",
             "Dr.-Mujahid-Tabassum",
             "Dr.-Saju-Mohanan",
             "GrapeCrux",
             "Head-Exercise-Application",
+            "Home",
             "Learn-Norwegian",
+            "llm-gateway",
             "Personal-Finance-Intelligence",
             "Prof.-Dr.-Prakash-Divakaran",
             "Puppireddy-Vishwateja",
+            "SITER-Academy-Norway",
             "SUNKING-GROUP",
+            "Tiruvanamalai",
+            "useDAM-MallarapuYaswanth",
             "Vidya-Tilak-College-of-Management-Foundation",
         }
         for repository in repositories:
@@ -339,30 +348,29 @@ class StaticIntegrityTests(unittest.TestCase):
                 f"Stale project page remains: {route}",
             )
 
-    def test_removed_projects_are_not_published(self) -> None:
-        removed_routes = (
+    def test_legacy_project_routes_are_replaced_by_current_case_studies(self) -> None:
+        legacy_routes = (
             "/medical-evidence-dataset-pipeline/",
-            "/define-by-example/",
             "/dream-home-3d-visualizer/",
             "/tiruvannamalai-pilgrim-guide/",
         )
-        for route in removed_routes:
+        for route in legacy_routes:
             self.assertFalse(
                 (ROOT / route.strip("/")).exists(),
-                f"Removed project route should not remain published: {route}",
+                f"Legacy project route should not be published: {route}",
             )
 
-        home = (ROOT / "index.html").read_text(encoding="utf-8")
-        projects = (ROOT / "projects" / "index.html").read_text(encoding="utf-8")
-        removed_names = (
-            "Medical Claim &amp; Evidence Dataset Pipeline",
-            "Define By Example",
-            "My Dream Home",
-            "Tiruvannamalai",
+        current_routes = (
+            "define-by-example",
+            "use-dam-evidence-pipeline",
+            "3d-home-visualizer",
+            "tiruvannamalai-girivalam",
         )
-        for name in removed_names:
-            self.assertNotIn(name, home)
-            self.assertNotIn(name, projects)
+        for route in current_routes:
+            self.assertTrue(
+                (ROOT / route / "index.html").is_file(),
+                f"Current repository-backed project page is missing: {route}",
+            )
 
     def test_sitemap_robots_and_repository_hygiene(self) -> None:
         import xml.etree.ElementTree as ET
