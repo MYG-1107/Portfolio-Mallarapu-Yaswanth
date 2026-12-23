@@ -263,19 +263,30 @@
         }
 
         .nav-container {
-            max-width: var(--container-width);
+            width: calc(100% - 48px);
+            max-width: 1360px;
             margin: 0 auto;
-            padding: 0 20px;
-            height: 68px;
+            padding: 0 16px;
+            min-height: 72px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 22px;
+        }
+
+        .nav-container > nav {
+            display: flex;
+            flex: 1 1 auto;
+            justify-content: flex-end;
+            min-width: 0;
         }
 
         .brand-profile {
             display: flex;
+            flex: 0 0 auto;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
+            white-space: nowrap;
             text-decoration: none;
             color: var(--color-text-main);
         }
@@ -295,6 +306,7 @@
             letter-spacing: -0.01em;
             color: var(--color-text-main);
             line-height: 1.2;
+            white-space: nowrap;
         }
 
         .brand-text span {
@@ -302,22 +314,33 @@
             color: var(--color-text-muted);
             font-weight: 500;
             display: block;
+            white-space: nowrap;
         }
 
         .nav-menu {
             display: flex;
+            flex-wrap: nowrap;
+            justify-content: flex-end;
             align-items: center;
             list-style: none;
-            gap: 4px;
+            gap: 2px;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        .nav-menu li {
+            flex: 0 0 auto;
         }
 
         .nav-menu a {
             text-decoration: none;
             color: var(--color-text-body);
-            font-size: 0.875rem;
-            font-weight: 600;
-            padding: 8px 12px;
+            font-size: 0.79rem;
+            font-weight: 650;
+            padding: 8px 8px;
             border-radius: var(--radius-sm);
+            white-space: nowrap;
             transition: all 0.15s ease;
         }
 
@@ -330,8 +353,9 @@
         .nav-download-cta {
             background-color: var(--color-nordic-blue) !important;
             color: #FFFFFF !important;
-            padding: 7px 14px !important;
-            margin-left: 6px;
+            padding: 8px 12px !important;
+            margin-left: 3px;
+            white-space: nowrap;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -354,6 +378,75 @@
             font-weight: 600;
             color: var(--color-text-main);
             cursor: pointer;
+        }
+
+
+        /* Give the desktop navigation room; switch to a menu before it becomes crowded. */
+        @media (max-width: 1120px) {
+            .nav-container {
+                min-height: 68px;
+                width: calc(100% - 28px);
+                padding: 0 6px;
+            }
+
+            .nav-container > nav {
+                flex: 0 0 auto;
+            }
+
+            .mobile-hamburger {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 42px;
+                padding: 8px 13px;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                max-height: calc(100vh - 68px);
+                max-height: calc(100dvh - 68px);
+                overflow-y: auto;
+                align-items: stretch;
+                gap: 2px;
+                padding: 14px 20px 20px;
+                background: var(--color-surface);
+                border-bottom: 1px solid var(--color-border);
+                box-shadow: var(--shadow-hover);
+                z-index: 1001;
+            }
+
+            .nav-menu li,
+            .nav-menu a {
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+                padding: 9px 12px;
+                white-space: normal;
+                font-size: 0.92rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-download-cta {
+                margin: 6px 0 0;
+                justify-content: center;
+                text-align: center;
+            }
+
+            body.mobile-menu-open {
+                overflow: hidden;
+            }
         }
 
         /* Container Layout */
@@ -1362,6 +1455,29 @@
             </div>
         </section>
 
+
+        <!-- Journal ownership & publishing leadership -->
+        <section id="journal-leadership" class="section-box" aria-labelledby="heading-journal-leadership">
+            <header class="section-header-bar">
+                <h3 id="heading-journal-leadership">Journal Ownership &amp; Leadership</h3>
+                <span class="section-counter">Research publishing</span>
+            </header>
+            <article class="norwegian-exp-card">
+                <div class="exp-card-header">
+                    <h4>Owner — AEGIS Journal</h4>
+                    <span class="exp-timeline-tag">Journal ownership</span>
+                </div>
+                <div class="exp-company-sub">
+                    <a href="https://aegis.siteracademynorge.no/" target="_blank" rel="noopener noreferrer">AEGIS — Adaptive and Explainable General Intelligence Systems ↗</a>
+                </div>
+                <p> I am the owner of AEGIS, an open-access AI research journal published by SITER Academy, Norway. I lead its direction and development, including its public presence, editorial-board development and the ongoing work toward a transparent manuscript and peer-review workflow.</p>
+                <div class="project-actions">
+                    <a href="https://aegis.siteracademynorge.no/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Visit AEGIS Journal ↗</a>
+                    <a href="/aegis-journal-platform/" class="btn btn-secondary btn-sm">Journal project overview →</a>
+                </div>
+            </article>
+        </section>
+
         <!-- 2. Projects & Portfolio -->
         <section id="projects" class="section-box" aria-labelledby="heading-projects">
             <header class="section-header-bar">
@@ -1971,7 +2087,7 @@
             });
 
             window.addEventListener("resize", () => {
-                if (window.innerWidth > 960) {
+                if (window.innerWidth > 1120) {
                     setMenuOpen(false);
                 }
             });
